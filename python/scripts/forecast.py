@@ -144,7 +144,7 @@ def main(argv: list[str] | None = None) -> None:
 
     games = DataLoader(season - args.train_window, season).data
     week_games = games[(games["season"] == season) & (games["week"] == week)]
-    if week_games["home_qb_value"].isna().all():
+    if (week_games["qb_diff"] == 0).all():
         raise ValueError(f"nfeloqb has not rated {season} week {week} yet.")
 
     # Fill in last week's final scores while its model is still saved.

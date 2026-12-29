@@ -14,14 +14,15 @@ export interface MatchupRow {
 /** Shown in place of a starter nfeloqb rated without naming, usually a new QB. */
 const UNNAMED_QB = 'Unnamed starter';
 
-/** True when both starting quarterbacks were rated.
+/** True when both starting quarterbacks have distinct ratings.
  *
- * ``DataLoader`` fills the *difference* to 0 when either side is missing, so one
- * unrated quarterback zeroes the whole term. Decided from the ratings, not the names:
- * nfeloqb can rate a starter it cannot name.
+ * ``DataLoader`` fills the *difference* to 0 when either side is missing, and
+ * nfeloqb can also emit identical placeholder ratings before a week's starters are
+ * set. Decided from the ratings, not the names: nfeloqb can rate a starter it
+ * cannot name.
  */
 export function hasQb(game: Game): boolean {
-  return game.homeQbValue !== null && game.awayQbValue !== null;
+  return game.homeQbValue !== null && game.awayQbValue !== null && game.qbDiff !== 0;
 }
 
 /** True at a neutral site, where the model contributes no home-field points.
